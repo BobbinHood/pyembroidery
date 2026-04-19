@@ -37,5 +37,6 @@ write_xxx = EmbPattern.write_xxx
 write_tbf = EmbPattern.write_tbf
 write_svg = EmbPattern.write_svg
 write_png = EmbPattern.write_png
+write_pp1 = EmbPattern.write_pp1
 write = EmbPattern.static_write
 is_str = EmbPattern.is_str

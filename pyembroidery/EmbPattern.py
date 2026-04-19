@@ -66,6 +66,7 @@ import pyembroidery.Vp3Reader as Vp3Reader
 import pyembroidery.Vp3Writer as Vp3Writer
 import pyembroidery.XxxReader as XxxReader
 import pyembroidery.XxxWriter as XxxWriter
+import pyembroidery.PP1Writer as PP1Writer
 
 import pyembroidery.ZhsReader as ZhsReader
 import pyembroidery.ZxyReader as ZxyReader
@@ -1451,6 +1452,16 @@ class EmbPattern:
                 "writer": JsonWriter,
             }
         )
+        yield (
+            {
+                "description": "Inkstich PP1 binary stich format",
+                "extension": "pp1",
+                "extensions": ("pp1",),
+                "mimetype": "application/x-pp1",
+                "category": "embroidery",
+                "writer": PP1Writer,
+            }
+        )
 
     @staticmethod
     def convert(filename_from, filename_to, settings=None):
@@ -1720,6 +1731,11 @@ class EmbPattern:
     def write_png(pattern, stream, settings=None):
         """Writes fileobject as PNG file"""
         EmbPattern.write_embroidery(PngWriter, pattern, stream, settings)
+
+    @staticmethod
+    def write_pp1(pattern, stream, settings=None):
+        """Writes fileobject as PP1 binary file"""
+        EmbPattern.write_embroidery(PP1Writer, pattern, stream, settings)
 
     @staticmethod
     def static_write(pattern, filename, settings=None):
